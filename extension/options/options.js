@@ -39,10 +39,30 @@ async function refreshIntegrationStatus(token) {
     const res = await fetch(`${BACKEND_URL}/api/integrations/status`, {
       headers: { "Authorization": `Bearer ${token}` },
     });
+    if (res.status === 401) {
+      await chrome.storage.local.remove(["engramToken", "engramEmail", "calConnected"]);
+      showAuthForm();
+      showNotionDisconnected();
+      showCalDisconnected();
+      setMsg(authMsgEl, "Session expired. Please sign in again.", "error");
+      return;
+    }
     if (!res.ok) return;
+
     const { notion, calendar } = await res.json();
-    if (notion.connected)    showNotionConnected();
-    if (calendar.connected)  { showCalConnected(); chrome.storage.local.set({ calConnected: true }); }
+
+    // The backend is the source of truth — a locally cached "connected" flag
+    // must never keep a pill green when the server disagrees.
+    if (notion.connected) showNotionConnected();
+    else                  showNotionDisconnected();
+
+    if (calendar.connected) {
+      showCalConnected();
+      chrome.storage.local.set({ calConnected: true });
+    } else {
+      showCalDisconnected();
+      chrome.storage.local.remove("calConnected");
+    }
   } catch (_) {}
 }
 

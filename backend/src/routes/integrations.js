@@ -32,6 +32,15 @@ router.get("/notion/callback", async (req, res) => {
     return res.send(renderPage("Connection failed", error || "No code received.", false));
   }
 
+  if (!isUuid(userId)) {
+    console.error("Notion callback missing/invalid state:", userId);
+    return res.send(renderPage(
+      "Connection failed",
+      "Engram couldn't tell which account to link. Please start from the extension's Settings page and click Connect Notion there (authorizing from inside Notion's own settings won't work).",
+      false
+    ));
+  }
+
   const credentials = Buffer.from(
     `${process.env.NOTION_CLIENT_ID}:${process.env.NOTION_CLIENT_SECRET}`
   ).toString("base64");
@@ -126,7 +135,7 @@ router.get("/notion/callback", async (req, res) => {
     }
   }
 
-  await supabase.from("user_integrations").upsert(
+  const { error: saveError } = await supabase.from("user_integrations").upsert(
     {
       user_id:             userId,
       notion_token:        access_token,
@@ -135,6 +144,15 @@ router.get("/notion/callback", async (req, res) => {
     },
     { onConflict: "user_id" }
   );
+
+  if (saveError) {
+    console.error("Failed to save Notion integration:", saveError);
+    return res.send(renderPage(
+      "Connection failed",
+      "Engram authorized with Notion but couldn't save the connection. Please try again.",
+      false
+    ));
+  }
 
   const isNew = !existing?.notion_database_id || existing.notion_database_id !== databaseId;
   res.send(renderPage(
@@ -178,6 +196,15 @@ router.get("/google/callback", async (req, res) => {
     return res.send(renderPage("Connection failed", error || "No code received.", false));
   }
 
+  if (!isUuid(userId)) {
+    console.error("Google callback missing/invalid state:", userId);
+    return res.send(renderPage(
+      "Connection failed",
+      "Engram couldn't tell which account to link. Please start from the extension's Settings page and click Connect Google Account there.",
+      false
+    ));
+  }
+
   const tokenRes = await fetch(GOOGLE_TOKEN_URL, {
     method:  "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -196,7 +223,7 @@ router.get("/google/callback", async (req, res) => {
 
   const { access_token, refresh_token } = await tokenRes.json();
 
-  await supabase.from("user_integrations").upsert(
+  const { error: saveError } = await supabase.from("user_integrations").upsert(
     {
       user_id:              userId,
       google_access_token:  access_token,
@@ -205,6 +232,15 @@ router.get("/google/callback", async (req, res) => {
     },
     { onConflict: "user_id" }
   );
+
+  if (saveError) {
+    console.error("Failed to save Google integration:", saveError);
+    return res.send(renderPage(
+      "Connection failed",
+      "Engram authorized with Google but couldn't save the connection. Please try again.",
+      false
+    ));
+  }
 
   res.send(renderPage("Google Calendar connected!", "You can close this tab and return to the extension.", true));
 });
@@ -266,7 +302,13 @@ router.get("/status", requireAuth, async (req, res) => {
   });
 });
 
-// ── HTML helper ───────────────────────────────────────────────────────────────
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isUuid(value) {
+  return typeof value === "string" && UUID_RE.test(value);
+}
 
 function renderPage(title, message, success) {
   const color = success ? "#2db55d" : "#ef4444";
