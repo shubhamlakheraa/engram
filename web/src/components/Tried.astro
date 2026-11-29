@@ -1,0 +1,47 @@
+---
+const rows = [
+  {
+    fix: "A spreadsheet of solved problems",
+    why: "It records that you solved it. It can't tell you when you're about to lose it, and nobody opens a spreadsheet on a Tuesday night.",
+  },
+  {
+    fix: "A flashcard for every problem",
+    why: "Ten minutes of card-writing after every solve. It lasts right up until the first busy week.",
+  },
+  {
+    fix: "Redoing the whole list",
+    why: "You re-solve everything, including the problems you still know cold. Most of that time buys you nothing.",
+  },
+  {
+    fix: "Cramming the week before",
+    why: "Two hundred problems in five days. You'll recognise all of them and be able to write a handful.",
+  },
+];
+---
+
+<section class="section tried" data-mem="0.1,0,1.7,0.16,0.04" data-mem-mobile="0,0,1.3,0.1,0.04">
+  <div class="wrap">
+    <div class="head">
+      <p class="label" data-reveal><b>03</b> What you&rsquo;ve tried</p>
+      <h2 class="h2" data-reveal style="--i:1">You knew all this. <em>The fixes just don&rsquo;t survive a busy week.</em></h2>
+    </div>
+
+    <ol class="tried__list">
+      {
+        rows.map((r, i) => (
+          <li class="tried__row" data-reveal>
+            <span class="tried__n">0{i + 1}</span>
+            <p class="tried__fix">
+              <span>{r.fix}</span>
+            </p>
+            <p class="tried__why">{r.why}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="tried__end" data-reveal>
+      Spaced review works. The bookkeeping is what kills it. <em>So Engram does the bookkeeping.</em>
+    </p>
+  </div>
+</section>

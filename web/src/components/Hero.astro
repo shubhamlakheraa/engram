@@ -1,0 +1,41 @@
+---
+import Arrow from "./Arrow.astro";
+import { STORE_URL } from "../consts";
+---
+
+<section class="hero wrap" id="top" data-mem="0.54,0,0.96,1,1" data-mem-mobile="0,0.92,1,0.95,1">
+  <div class="hero__text">
+    <p class="eyebrow" data-fade>Spaced repetition for LeetCode</p>
+    <h1 class="h1">
+      <span class="line" style="--i:0"><span>You solved it once.</span></span>
+      <span class="line" style="--i:1"><span><em>Two weeks later,</em></span></span>
+      <span class="line" style="--i:2"><span>it&rsquo;s gone.</span></span>
+    </h1>
+    <p class="lede" data-fade style="--i:1">
+      Engram catches every accepted LeetCode submission, files it in your Notion, and puts a review on your calendar
+      just before you&rsquo;d forget it. Solve it once. Keep it.
+    </p>
+    <div class="hero__cta" data-fade style="--i:2">
+      <a class="btn btn--primary" href={STORE_URL} target="_blank" rel="noopener">Add to Chrome, it&rsquo;s free <Arrow /></a>
+      <a class="btn btn--ghost" href="#demo">Watch the demo</a>
+    </div>
+    <ul class="hero__meta" data-fade style="--i:3">
+      <li>Nothing to log by hand</li>
+      <li>Notion + Google Calendar</li>
+      <li>Code on GitHub</li>
+    </ul>
+  </div>
+
+  <aside class="fig" data-fade style="--i:4">
+    <p>
+      <b>Fig. 1: an engram.</b> The physical trace a memory leaves in the brain. This one holds a problem you just
+      solved.
+    </p>
+    <p class="fig__live">
+      <span>Age <b data-hero-day>0 h</b></span>
+      <span>Recall <b data-hero-pct>100%</b></span>
+    </p>
+  </aside>
+
+  <a class="cue" href="#problem" data-fade style="--i:5"><i></i>It has already started to fade</a>
+</section>

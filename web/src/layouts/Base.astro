@@ -1,0 +1,59 @@
+---
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "../styles/global.css";
+import { STORE_URL } from "../consts";
+
+const title = "Engram — Solve once. Remember forever.";
+const description =
+  "A Chrome extension that captures every accepted LeetCode submission, files it in your Notion, and schedules each review on your calendar right before you would forget it.";
+const url = Astro.site?.href ?? "";
+const image = new URL("/og.png", Astro.site).href;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Engram",
+  applicationCategory: "BrowserApplication",
+  operatingSystem: "Chrome",
+  description,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  installUrl: STORE_URL,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#08070d" />
+    <meta name="google-site-verification" content="lHHLvlrcu0pNWISb_PRMIFWuzNWhb4OrOWd9VO0pFGo" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <canvas class="engram-canvas" data-engram aria-hidden="true"></canvas>
+    <slot />
+    <script>
+      import "../scripts/main.ts";
+    </script>
+  </body>
+</html>

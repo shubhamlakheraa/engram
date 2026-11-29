@@ -1,0 +1,162 @@
+---
+import { fsrs, INITIAL_STABILITY, INITIAL_DIFFICULTY } from "../scripts/fsrs";
+
+// Notion rows show problems at successive stages of the real schedule.
+let S = INITIAL_STABILITY;
+let D = INITIAL_DIFFICULTY;
+let interval = 1;
+const stages = [{ S, interval }];
+for (let i = 0; i < 3; i++) {
+  const next = fsrs("good", S, D, interval);
+  S = next.stability;
+  D = next.difficulty;
+  interval = next.intervalDays;
+  stages.push({ S, interval });
+}
+const due = (d: number) => (d === 1 ? "Tomorrow" : `In ${d} days`);
+
+const rows = [
+  { name: "42. Trapping Rain Water", diff: "Hard", topics: ["Array", "Two Pointers"], stage: stages[0], status: "Solved", fresh: true },
+  { name: "662. Maximum Width of Binary Tree", diff: "Medium", topics: ["Tree", "BFS"], stage: stages[1], status: "Reviewing" },
+  { name: "3. Longest Substring Without Repeating Characters", diff: "Medium", topics: ["Sliding Window"], stage: stages[2], status: "Reviewing" },
+  { name: "200. Number of Islands", diff: "Medium", topics: ["Graph", "DFS"], stage: stages[3], status: "Reviewing" },
+];
+---
+
+<section class="section how" id="how" data-mem="0,0,1.4,0,0.5">
+  <div class="wrap">
+    <div class="head">
+      <p class="label" data-reveal><b>04</b> How Engram works</p>
+      <h2 class="h2" data-reveal style="--i:1">Engram does <em>the part you skip.</em></h2>
+      <p class="lede" data-reveal style="--i:2">
+        Keep solving problems exactly the way you do now. Everything that should happen after &ldquo;Accepted&rdquo;
+        happens on its own.
+      </p>
+    </div>
+
+    <ol class="how__steps">
+      <li class="how__step" data-reveal>
+        <div class="how__copy">
+          <span class="how__n">STEP 01</span>
+          <h3>You solve. Engram notices.</h3>
+          <p>
+            The moment LeetCode says Accepted, Engram already has your code, language, runtime, memory and the
+            problem&rsquo;s topics. It reads them from LeetCode&rsquo;s own response, so there is nothing to copy and
+            nothing to paste.
+          </p>
+          <p class="aside">Add a one-line note if you like. Later, that note is your hint.</p>
+        </div>
+        <div class="how__visual">
+          <div class="accepted">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"></path></svg>
+            Accepted
+            <span>3 ms &middot; python3</span>
+          </div>
+          <div class="mock popup">
+            <div class="mock__logo">engram</div>
+            <div class="popup__title"><span class="badge badge--hard">Hard</span>42. Trapping Rain Water</div>
+            <div class="popup__stats">
+              <div><small>Runtime</small><b>3 ms</b></div>
+              <div><small>Memory</small><b>18.9 MB</b></div>
+              <div><small>Language</small><b>Python3</b></div>
+            </div>
+            <div class="popup__note">
+              <label>Quick note (optional)</label>
+              <div>Move the shorter side. It&rsquo;s the one its own max already bounds.</div>
+            </div>
+            <div class="popup__info">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg>
+              <span>First review scheduled for <b>tomorrow</b></span>
+            </div>
+            <div class="popup__actions"><span>Log it</span><span>Skip</span></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="how__step" data-reveal>
+        <div class="how__copy">
+          <span class="how__n">STEP 02</span>
+          <h3>It&rsquo;s filed in your Notion.</h3>
+          <p>
+            One row per problem, in a database Engram creates for you: difficulty, topics, your code, your note, and
+            the date it&rsquo;s due back. It lives in your workspace. Sort it, filter it, keep it for good.
+          </p>
+        </div>
+        <div class="how__visual">
+          <div class="mock notion">
+            <div class="notion__head"><i>N</i>Engram &mdash; LeetCode Tracker</div>
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Difficulty</th><th>Next Review</th><th>Topics</th><th>Stability</th></tr>
+              </thead>
+              <tbody>
+                {
+                  rows.map((r) => (
+                    <tr class={r.fresh ? "is-new" : ""}>
+                      <td>{r.name}</td>
+                      <td><span class={`tag tag--${r.diff.toLowerCase()}`}>{r.diff}</span></td>
+                      <td>{due(r.stage.interval)}</td>
+                      <td>{r.topics.map((t) => <span class="tag">{t}</span>)}</td>
+                      <td>{r.stage.S.toFixed(1)}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </li>
+
+      <li class="how__step" data-reveal>
+        <div class="how__copy">
+          <span class="how__n">STEP 03</span>
+          <h3>The review lands on your calendar.</h3>
+          <p>
+            A 9:00 AM event on the exact day you&rsquo;re due, with a link straight to the review. A popup when it
+            starts, an email two hours before. There is no app to remember to open. It comes to you.
+          </p>
+        </div>
+        <div class="how__visual">
+          <div class="mock cal">
+            <div class="cal__head">Tomorrow <span>Google Calendar</span></div>
+            <div class="cal__grid">
+              <div>7 AM</div>
+              <div>8 AM</div>
+              <div>9 AM</div>
+              <div>10 AM</div>
+              <div>11 AM</div>
+              <p class="cal__event">Engram Review #1: 42. Trapping Rain Water<small>9:00 &ndash; 9:30 AM</small></p>
+            </div>
+            <div class="cal__reminders">
+              <span><b>7:00</b> email</span>
+              <span><b>9:00</b> popup</span>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="how__step" data-reveal>
+        <div class="how__copy">
+          <span class="how__n">STEP 04</span>
+          <h3>Recall first. Then look.</h3>
+          <p>
+            The review opens with the solution hidden. Try it from memory. Stuck? Unlock your note. Still stuck?
+            Reveal the code. Then tell Engram how it went, and it decides when you see this problem next.
+          </p>
+          <p class="aside">Blanking isn&rsquo;t failing. It just means this one comes back sooner.</p>
+        </div>
+        <div class="how__visual">
+          <div class="mock review">
+            <div class="review__bar">engram &middot; review #1</div>
+            <div class="review__body">
+              <div class="review__title"><span class="badge badge--hard">Hard</span>42. Trapping Rain Water</div>
+              <div class="review__hidden"><small>Solution hidden</small>Solve it from memory first.</div>
+              <div class="review__btns"><span>I remembered it</span><span>Show my notes</span><span>Show solution</span></div>
+              <div class="review__rate"><span>Got it clean</span><span>Needed hints</span><span>Blanked</span></div>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
