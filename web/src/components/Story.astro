@@ -1,0 +1,87 @@
+---
+const steps = [
+  {
+    day: 0,
+    title: "Accepted.",
+    body: "Two pointers, one pass, O(1) space. You close the tab feeling like you own this one. Right now you could teach it to someone.",
+  },
+  {
+    day: 1,
+    title: "Still yours.",
+    body: "You could rewrite it on a whiteboard, give or take a boundary condition. Nothing feels lost, which is exactly why you never open it again.",
+  },
+  {
+    day: 7,
+    title: "The why goes first.",
+    body: "You remember it was two pointers. You don't remember which one moves, or why moving it is safe. The idea that made it click is the first thing to leave.",
+  },
+  {
+    day: 14,
+    title: "You recognise the title.",
+    body: "You'd swear you know this. Open a blank editor and there is nothing to type. Recognising a problem and being able to solve it turn out to be different memories.",
+  },
+  {
+    day: 30,
+    title: "Interview.",
+    body: "The same problem lands in the shared editor. Forty-five minutes on the clock, and you are deriving it from zero, as if the first time never happened.",
+  },
+];
+---
+
+<section class="story" id="problem" data-story data-mem="0.12,0,1.75,0.42" data-mem-mobile="0,0.1,0.9,0.22">
+  <div class="wrap">
+    <div class="head">
+      <p class="label" data-reveal><b>01</b> The problem</p>
+      <h2 class="h2" data-reveal style="--i:1">Follow one problem <em>you already solved.</em></h2>
+      <p class="lede" data-reveal style="--i:2">
+        Trapping Rain Water. Hard. You got it. Keep scrolling and watch what your memory does with it when nobody
+        asks for it again.
+      </p>
+    </div>
+
+    <div class="story__grid">
+      <ol data-steps>
+        {
+          steps.map((s) => (
+            <li class="step" data-day={s.day}>
+              <span class="step__day">Day {s.day}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="stage" data-stage aria-hidden="true">
+        <div class="readout">
+          <p class="readout__num"><span data-recall>100</span><sup>%</sup></p>
+          <p class="readout__meta">
+            <span>Recall</span>
+            <b data-daylabel>Day 0</b>
+            <span data-verdict>Fresh</span>
+          </p>
+          <div class="readout__bar"><i data-recallbar></i></div>
+        </div>
+        <div class="code">
+          <div class="code__head">
+            <span class="badge badge--hard">Hard</span>
+            <span>42. Trapping Rain Water</span>
+            <span>python3</span>
+          </div>
+          <pre><code data-code></code></pre>
+        </div>
+        <p class="stage__note">
+          Modelled with the curve Engram schedules against: R = 0.9^(t / S), stability 1 day, no reviews.
+        </p>
+      </div>
+    </div>
+
+    <div class="statement">
+      <p data-reveal>You did the work. <em>You just didn&rsquo;t keep it.</em></p>
+      <p class="lede" data-reveal style="--i:1">
+        Now multiply that by every problem you&rsquo;ve ever solved. The hours were real. What&rsquo;s left of most of them
+        is a green tick on a list.
+      </p>
+    </div>
+  </div>
+</section>

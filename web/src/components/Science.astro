@@ -1,0 +1,118 @@
+---
+// Forgetting curve for a problem that is never reviewed, drawn with the same
+// formula the scheduler uses.
+const V = { w: 560, h: 330, l: 44, r: 18, t: 18, b: 36 };
+const X = (d: number) => V.l + (d / 30) * (V.w - V.l - V.r);
+const Y = (r: number) => V.t + (1 - r) * (V.h - V.t - V.b);
+const R = (d: number) => Math.pow(0.9, d);
+
+const samples = Array.from({ length: 121 }, (_, i) => (i / 120) * 30);
+const path = samples.map((d, i) => `${i ? "L" : "M"}${X(d).toFixed(1)} ${Y(R(d)).toFixed(1)}`).join("");
+
+// Where along the stroke each callout sits, so it can appear as the line reaches it.
+const lengths = [0];
+for (let i = 1; i < samples.length; i++) {
+  const dx = X(samples[i]) - X(samples[i - 1]);
+  const dy = Y(R(samples[i])) - Y(R(samples[i - 1]));
+  lengths.push(lengths[i - 1] + Math.hypot(dx, dy));
+}
+const total = lengths[lengths.length - 1];
+const at = (day: number) => lengths[Math.round((day / 30) * 120)] / total;
+
+const points = [1, 7, 14, 30].map((day) => ({
+  day,
+  x: X(day),
+  y: Y(R(day)),
+  pct: Math.round(R(day) * 100),
+  at: at(day),
+  // The last callout sits at the right edge, so its label goes to the left.
+  dx: day === 30 ? -10 : 12,
+  dy: day === 30 ? -14 : 0,
+  anchor: day === 30 ? "end" : "start",
+}));
+---
+
+<section class="section science" id="why" data-mem="-0.5,0,0.95,0.3,0.04" data-mem-mobile="0,0,1,0.12,0.04">
+  <div class="wrap">
+    <div class="science__grid">
+      <div class="science__copy">
+        <p class="label" data-reveal><b>02</b> Why it happens</p>
+        <h2 class="h2" data-reveal style="--i:1">It isn&rsquo;t discipline. <em>It&rsquo;s the curve.</em></h2>
+        <p class="lede" data-reveal style="--i:2">
+          In 1885 Hermann Ebbinghaus measured how quickly new memories fade: steeply at first, then slowly. Nothing
+          about that has changed since, and nothing about you is unusual.
+        </p>
+        <p data-reveal style="--i:3">
+          The curve only bends one way. Each time you pull the answer back out of your own head, just before
+          it&rsquo;s gone, the next fall is slower.
+        </p>
+      </div>
+
+      <figure class="curve" data-reveal>
+        <svg viewBox={`0 0 ${V.w} ${V.h}`} role="img" aria-label="Recall of an unreviewed problem falls from 100% to 90% after one day, 48% after a week, 23% after two weeks and 4% after thirty days.">
+          {
+            [0, 0.25, 0.5, 0.75, 1].map((r) => (
+              <>
+                <line class="grid" x1={V.l} x2={V.w - V.r} y1={Y(r)} y2={Y(r)} />
+                <text x={V.l - 10} y={Y(r) + 4} text-anchor="end">
+                  {r * 100}%
+                </text>
+              </>
+            ))
+          }
+          {
+            [0, 7, 14, 21, 30].map((d) => (
+              <text x={X(d)} y={V.h - 12} text-anchor="middle">
+                {d === 0 ? "solved" : `day ${d}`}
+              </text>
+            ))
+          }
+          <path class="curve__path" d={path} pathLength="1" data-curve></path>
+          {
+            points.map((p) => (
+              <g class="curve__pt" data-curve-point={p.at.toFixed(3)}>
+                <circle cx={p.x} cy={p.y} r="5" />
+                <text x={p.x + p.dx} y={p.y - 8 + p.dy} text-anchor={p.anchor}>
+                  {p.pct}%
+                </text>
+                <text x={p.x + p.dx} y={p.y + 7 + p.dy} text-anchor={p.anchor}>
+                  day {p.day}
+                </text>
+              </g>
+            ))
+          }
+        </svg>
+        <figcaption>Recall of one problem that is never reviewed. FSRS forgetting curve, stability 1 day.</figcaption>
+      </figure>
+    </div>
+
+    <div class="findings">
+      <article class="finding" data-reveal>
+        <h3>Recognition is not recall.</h3>
+        <p>
+          Re-reading your old solution feels like remembering. It&rsquo;s recognition, and it&rsquo;s cheap. An interviewer
+          asks for recall: producing the answer with nothing in front of you.
+        </p>
+      </article>
+      <article class="finding" data-reveal style="--i:1">
+        <h3>Retrieval is what builds memory.</h3>
+        <p>
+          Students who practised recalling a text remembered more of it a week later than students who simply
+          re-read it <cite>(Roediger &amp; Karpicke, 2006)</cite>. Testing yourself is the study method.
+        </p>
+      </article>
+      <article class="finding" data-reveal style="--i:2">
+        <h3>Timing does the rest.</h3>
+        <p>
+          Review too early and you&rsquo;ve practised nothing. Too late and you&rsquo;re starting over. The useful moment
+          is the edge of forgetting, and it moves further out every time.
+        </p>
+      </article>
+    </div>
+
+    <p class="sources">
+      Ebbinghaus, H. (1885). <i>&Uuml;ber das Ged&auml;chtnis.</i> &nbsp;&middot;&nbsp; Roediger, H. L., &amp; Karpicke,
+      J. D. (2006). Test-enhanced learning. <i>Psychological Science, 17</i>(3), 249&ndash;255.
+    </p>
+  </div>
+</section>

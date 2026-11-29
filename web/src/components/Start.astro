@@ -1,0 +1,73 @@
+---
+import Arrow from "./Arrow.astro";
+import { STORE_URL, PRIVACY_URL, GITHUB_URL } from "../consts";
+---
+
+<section class="section start" id="faq" data-mem="0,0,1.4,0,1">
+  <div class="wrap start__grid">
+    <div class="setup">
+      <p class="label" data-reveal><b>08</b> Get started</p>
+      <h2 class="h2" data-reveal style="--i:1">Four steps, <em>once.</em></h2>
+      <ol data-reveal style="--i:2">
+        <li><span><b>Add Engram to Chrome.</b></span></li>
+        <li><span><b>Create an account</b> from the extension&rsquo;s settings page.</span></li>
+        <li><span><b>Connect Notion</b> and <b>Google Calendar.</b></span></li>
+        <li><span><b>Solve a problem.</b> Engram takes it from there.</span></li>
+      </ol>
+      <div data-reveal style="--i:3">
+        <a class="btn btn--primary" href={STORE_URL} target="_blank" rel="noopener">Add to Chrome <Arrow /></a>
+      </div>
+    </div>
+
+    <div class="faq" data-reveal>
+      <details open>
+        <summary>Is it really free?</summary>
+        <p>Yes. Engram is free to install and use.</p>
+      </details>
+      <details>
+        <summary>What do I need to use it?</summary>
+        <p>
+          Chrome, an Engram account (email and password), and a Notion workspace, which is where your solutions are
+          filed. Google Calendar is optional, but it&rsquo;s how review reminders reach you, so connect it.
+        </p>
+      </details>
+      <details>
+        <summary>What exactly does Engram read?</summary>
+        <p>
+          Only LeetCode problem pages, and only when a submission comes back Accepted: your code, language, runtime
+          and memory, plus the problem&rsquo;s number, title, difficulty and topics. No browsing history, no analytics,
+          no telemetry. The full list is in the <a href={PRIVACY_URL} target="_blank" rel="noopener">privacy policy</a>.
+        </p>
+      </details>
+      <details>
+        <summary>Does it import problems I solved before installing?</summary>
+        <p>Not yet. Engram starts with your next accepted submission.</p>
+      </details>
+      <details>
+        <summary>Which languages does it support?</summary>
+        <p>All of them. Engram stores whatever you submitted, in whatever language LeetCode accepted it.</p>
+      </details>
+      <details>
+        <summary>What happens if I blank on a review?</summary>
+        <p>
+          Nothing bad. The scheduler shortens the interval and brings the problem back within days. It also remembers
+          that you knew it before, so recovery is faster than learning it cold.
+        </p>
+      </details>
+      <details>
+        <summary>What if I miss a review?</summary>
+        <p>
+          The link in your calendar event still works. Do the review when you get to it, and the next interval is
+          calculated from how long it has actually been.
+        </p>
+      </details>
+      <details>
+        <summary>Can I see how it works?</summary>
+        <p>
+          All of it. The extension, the backend and the FSRS implementation are on
+          <a href={GITHUB_URL} target="_blank" rel="noopener">GitHub</a>.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,64 @@
+---
+import { fsrs, INITIAL_STABILITY, INITIAL_DIFFICULTY } from "../scripts/fsrs";
+
+// The interval sequence for someone who recalls cleanly every time, computed
+// from the scheduler rather than typed in.
+let S = INITIAL_STABILITY;
+let D = INITIAL_DIFFICULTY;
+let interval = 1;
+const seq = [interval];
+for (let i = 0; i < 5; i++) {
+  const next = fsrs("good", S, D, interval);
+  S = next.stability;
+  D = next.difficulty;
+  interval = next.intervalDays;
+  seq.push(interval);
+}
+const total = seq.reduce((a, b) => a + b, 0);
+const months = Math.round(total / 30.4);
+---
+
+<section class="section sched" id="schedule" data-schedule data-mem="0.3,0.02,1.2,0.42" data-mem-mobile="0,0,1,0.2">
+  <div class="wrap">
+    <div class="head">
+      <p class="label" data-reveal><b>05</b> Try the scheduler</p>
+      <h2 class="h2" data-reveal style="--i:1">Every review <em>buys you more time.</em></h2>
+      <p class="lede" data-reveal style="--i:2">
+        This is the real scheduling algorithm, FSRS-4.5, running in your browser. Rate each review honestly and
+        watch when Engram would bring the problem back.
+      </p>
+    </div>
+
+    <div class="sched__panel" data-reveal>
+      <div class="sched__top">
+        <p class="sched__prompt" data-out="prompt" aria-live="polite"></p>
+        <div class="sched__rates">
+          <button class="rate rate--clean" type="button" data-rate="clean">Got it clean</button>
+          <button class="rate rate--hints" type="button" data-rate="hints">Needed hints</button>
+          <button class="rate rate--blank" type="button" data-rate="blank">Blanked</button>
+        </div>
+      </div>
+      <div class="sched__chart">
+        <svg class="chart" data-chart viewBox="0 0 820 320" role="img" aria-label="Recall over time. Each review resets recall to 100% and the curve falls more slowly afterwards."></svg>
+      </div>
+      <dl class="sched__stats">
+        <div><dt>Next review</dt><dd data-out="next">tomorrow</dd></div>
+        <div><dt>Stability</dt><dd data-out="stability">1.0 d</dd></div>
+        <div><dt>Reviews done</dt><dd data-out="count">0</dd></div>
+        <div><dt>Kept alive for</dt><dd data-out="covered">1 day</dd></div>
+        <button class="sched__reset" type="button" data-reset hidden>Start over</button>
+      </dl>
+    </div>
+
+    <div class="sched__foot" data-reveal>
+      <p>
+        Clean recall every time: <span class="seq">{seq.join(" → ")} days.</span><br />
+        {seq.length} reviews carry one problem for about {months} months.
+      </p>
+      <p>
+        Same parameters as the extension&rsquo;s backend. Reviews here are taken on the day they&rsquo;re due; stability
+        is the number of days until recall falls to 90%.
+      </p>
+    </div>
+  </div>
+</section>

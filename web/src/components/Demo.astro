@@ -1,0 +1,21 @@
+---
+import { VIDEO_ID } from "../consts";
+---
+
+<section class="section demo" id="demo" data-mem="0,0,1.4,0,1">
+  <div class="wrap">
+    <div class="head">
+      <p class="label" data-reveal><b>06</b> See it</p>
+      <h2 class="h2" data-reveal style="--i:1">One problem, from Accepted <em>to scheduled.</em></h2>
+    </div>
+    <div class="demo__frame" data-reveal>
+      <button class="demo__play" type="button" data-video={VIDEO_ID} aria-label="Play the Engram demo video">
+        <img src={`https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`} alt="" loading="lazy" />
+        <span>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.5v13l11-6.5z"></path></svg>
+          Play the demo
+        </span>
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+---
+const reasons = [
+  {
+    title: "Nothing to log",
+    body: "Capture starts at Accepted. If you can solve a problem, you've already done everything Engram needs from you.",
+  },
+  {
+    title: "Retrieval, not re-reading",
+    body: "The solution stays hidden until you've tried. Three honest ratings: got it clean, needed hints, blanked.",
+  },
+  {
+    title: "A schedule per problem",
+    body: "FSRS-4.5 tracks stability and difficulty for each problem separately. The ones you blank on return in days. The ones you own drift out to months.",
+  },
+  {
+    title: "Your workspace, your record",
+    body: "Every solution is a row in a Notion database you control. Stop using Engram tomorrow and you keep all of it.",
+  },
+  {
+    title: "No feed, no streaks",
+    body: "There is no dashboard to check and nothing to keep alive. Reviews show up in the calendar you already live in.",
+  },
+  {
+    title: "Free, with the code in the open",
+    body: "Engram costs nothing. Everything it does is on GitHub, down to the scheduling maths.",
+  },
+];
+---
+
+<section class="section reasons" data-mem="0,0,1.4,0,1">
+  <div class="wrap">
+    <div class="head">
+      <p class="label" data-reveal><b>07</b> Why Engram</p>
+      <h2 class="h2" data-reveal style="--i:1">Built around how <em>you already practise.</em></h2>
+    </div>
+    <ul class="reasons__list">
+      {
+        reasons.map((r, i) => (
+          <li class="reason" data-reveal style={`--i:${i % 2}`}>
+            <span>0{i + 1}</span>
+            <h3>{r.title}</h3>
+            <p>{r.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
